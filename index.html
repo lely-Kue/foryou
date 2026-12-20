@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Quiet Note for You — End of 2026</title>
+    <meta name="description" content="I made this end-of-year note for you—open this when you have a quiet minute." />
+    <meta property="og:title" content="A Quiet Note for You — End of 2026" />
+    <meta property="og:description" content="Open this when you have a quiet minute." />
+    <meta name="theme-color" content="#0b0c14" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <div class="top-bar">
+      <div id="year-pill" class="year-pill">2026 → 2027</div>
+      <button id="sound-btn" class="sound-btn" type="button" aria-pressed="false">
+        <span aria-hidden="true">♪</span>
+        <span id="sound-label">Sound: Off</span>
+      </button>
+    </div>
+
+    <main class="page-shell">
+      <!-- Cover / Envelope Stage -->
+      <section id="cover-stage" class="stage" aria-label="Note Cover">
+        <div class="cover-card">
+          <div class="crest" aria-hidden="true">✦</div>
+          <p class="eyebrow">Before 2026 Ends</p>
+          <h1 id="cover-title" class="cover-title">A quiet note for you</h1>
+          <p class="cover-subtitle">
+            I made this little end-of-year note for you. Open this when you have a quiet minute.
+          </p>
+          <button id="open-note-btn" class="primary-btn" type="button">
+            <span>Open your note</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="cover-hint">Gentle ambient music plays when opened (you can mute anytime)</p>
+        </div>
+      </section>
+
+      <!-- Letter Stage -->
+      <section id="letter-stage" class="stage letter-stage hidden" aria-label="End of Year Note">
+        <article class="letter-card">
+          <div class="letter-header">
+            <span>End of 2026</span>
+            <span>For a Close Friend 🤍</span>
+          </div>
+
+          <div id="now-playing-pill" class="now-playing-pill" hidden>
+            <span id="eq-bars" class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="now-playing-text">Playing: Julian King</span>
+          </div>
+
+          <h2 id="letter-salutation" class="letter-salutation reveal-line">To my dear friend,</h2>
+
+          <div class="letter-body">
+            <p class="reveal-line">
+              As 2026 quietly comes to an end, I wanted to step away from the noise for a moment and
+              leave something here just for you.
+            </p>
+
+            <p class="reveal-line">
+              Let’s be honest—this year wasn’t always gentle. There were heavy days, quiet battles
+              nobody else saw, and moments that tested our patience and strength.
+              <span class="warm-emphasis">
+                But even with all of that, having you as a part of my 2026 has genuinely been one of
+                my greatest treasures.
+              </span>
+            </p>
+
+            <p class="reveal-line">
+              You probably don’t even realize how much the little things meant to me this year—every
+              laugh until we couldn’t breathe, every late check-in, every moment you showed up or
+              simply sat with me in the middle of life being messy. You made the hard days softer and
+              the good days unforgettable.
+            </p>
+
+            <p class="reveal-line">
+              As we step into 2027, my prayer for you is simple:
+              <span class="warm-emphasis">
+                I hope next year is deeply kind to your heart.
+              </span>
+              I wish you quiet peace on tired nights, unexpected joy on ordinary mornings, strength
+              whenever you need it, and more blessings than you know what to do with.
+            </p>
+
+            <p class="reveal-line">
+              Thank you for walking through 2026 with me. No matter how busy or loud life gets next
+              year, please never forget how deeply loved, appreciated, and irreplaceable you are to
+              me.
+            </p>
+
+            <p id="custom-ps" class="custom-ps reveal-line" hidden></p>
+          </div>
+
+          <div class="letter-signoff reveal-line">
+            <p class="signoff-label">With all my love,</p>
+            <p id="signoff-name" class="signoff-name">Always in your corner</p>
+          </div>
+
+          <div class="keepsake-section reveal-line">
+            <button id="keepsake-trigger" class="keepsake-trigger" type="button">
+              ✦ One last reminder before you go
+            </button>
+
+            <div id="keepsake-card" class="keepsake-card" aria-live="polite">
+              <p class="keepsake-quote">
+                “You made it through every single hard day of 2026. May 2027 meet you with gentle
+                mornings, healed worries, loud laughs, and a peace that stays.”
+              </p>
+              <p class="keepsake-sub">Here’s to a kind, blessed 2027—together. 🤍✨</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="replay-wrap">
+          <button id="replay-btn" class="text-link-btn" type="button">Read from the beginning</button>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bg-song" preload="auto" loop></audio>
+    <div id="yt-player" class="yt-host" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
